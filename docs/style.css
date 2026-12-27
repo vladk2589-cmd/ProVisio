@@ -979,4 +979,7 @@ details[open] p {
 #feedback fieldset:disabled:not(:has(#challenge iframe)){display:none}
 #challenge{margin-bottom:16px}
 #support {color:var(--accent)}
-@media(prefers-reduced-motion:no-preference){.frame img,.primary svg{transition:transform .32s ease}.frame:hover img{transform:scale(1.012)}.download:hover svg{transform:translateY(2px)}}
+@media(prefers-reduced-motion:no-preference){.frame img{transition:transform .32s ease}.frame:hover img{transform:scale(1.012)}
+.download{transition:background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.download:hover{transform:translateY(-2px)}
+.download:active{transform:translateY(1px)}}
