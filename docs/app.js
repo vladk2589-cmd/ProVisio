@@ -32,7 +32,7 @@ const modes = [
   [
     "timer",
     "Відлік до початку служіння",
-    "Задайте тривалість відліку, виберіть розмір цифр і розташуйте таймер у центрі або в куті екрана. На нулі він зупиниться.",
+    "Задайте тривалість відліку, виберіть розмір цифр і розташуйте таймер у центрі або в куті екрана. Коли залишається менше години, видно тільки хвилини й секунди. На нулі відлік зупиняється.",
   ],
 ];
 const viewer = $("#viewer"),
@@ -50,7 +50,7 @@ function select(i, modal) {
   const [file, title, info] = modes[i];
   const target = modal ? viewer : $("#features");
   const pic = target.querySelector("img");
-  pic.src = file + ".png?v=general211";
+  pic.src = file + ".png?v=general212";
   pic.alt = title + " у ProVisio";
   refresh(pic);
   if (modal) {
