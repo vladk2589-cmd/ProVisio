@@ -13,5 +13,5 @@ function writePref(key, value) {
 }
 document.documentElement.classList.toggle(
   "night",
-  readPref("night") === "true",
+  readPref("night") !== "false",
 );

@@ -1,133 +1,188 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" class="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#e9f3ff" />
+    <meta name="theme-color" content="#070a14" />
     <title>ProVisio для Windows — презентації для богослужінь</title>
     <meta
       name="description"
-      content="Показуйте пісні, відео й біблійні вірші на другому екрані навіть без інтернету."
+      content="Показуйте тексти пісень, біблійні вірші й відео на другому екрані. ProVisio працює на Windows без інтернету."
     />
     <link rel="icon" href="icon.png?v=01c" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="theme.js"></script>
-    <script defer src="app.js"></script>
-  <script defer src="feedback.js"></script></head>
+    <link
+      rel="preload"
+      href="cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="theme.js?v=day1"></script>
+    <link rel="stylesheet" href="style.css?v=day1" />
+    <script defer src="app.js?v=day1"></script>
+    <script defer src="feedback.js?v=day1"></script>
+  </head>
   <body id="top">
-    <div class="landscape">
-      <header class="wrap">
-        <a class="brand" href="#top"
-          ><img src="icon.png?v=01c" alt="" width="42" height="42" />ProVisio</a
+    <div class="scenery" aria-hidden="true"><div class="stars"></div></div>
+    <header class="wrap mast">
+      <a class="brand" href="#top"
+        ><img src="icon.png?v=01c" alt="" width="38" height="38" />ProVisio</a
+      >
+      <nav id="navigation" aria-label="На сторінці">
+        <a href="#features">Можливості</a>
+        <a href="#install">Встановлення</a>
+        <a href="#faq">Запитання</a>
+        <a href="#feedback" hidden>Написати</a>
+      </nav>
+      <div class="utilities">
+        <a
+          class="repo"
+          href="https://github.com/vladk2589-cmd/ProVisio"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="ProVisio на GitHub"
+          >GitHub
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 18 18 6M6 6h12v12" /></svg
+        ></a>
+        <button
+          class="theme"
+          aria-label="Темна тема"
+          role="switch"
+          aria-checked="true"
         >
-        <nav id="navigation">
-          <a href="#features">Можливості</a><a href="#install">Встановлення</a
-          ><a href="#faq">Запитання</a><a href="#feedback">Написати</a>
-        </nav>
-        <div class="utilities">
-          <button
-            class="theme"
-            aria-label="Темна тема"
-            role="switch"
-            aria-checked="false"
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-sun"
+            aria-hidden="true"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-sun"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path>
-              <path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path>
-              <path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path>
-              <path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path>
-              <path d="m19.07 4.93-1.41 1.41"></path></svg
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-moon"
-              aria-hidden="true"
-            >
-              <path
-                d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
-              ></path>
-            </svg>
-          </button>
-          <button
-            class="hamburger"
-            aria-label="Меню"
-            aria-controls="navigation"
-            aria-expanded="false"
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path></svg
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-moon"
+            aria-hidden="true"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-menu"
-              aria-hidden="true"
-            >
-              <path d="M4 5h16"></path>
-              <path d="M4 12h16"></path>
-              <path d="M4 19h16"></path></svg
-            ><svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              class="lucide lucide-x"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18"></path>
-              <path d="m6 6 12 12"></path>
-            </svg>
-          </button>
-        </div>
-      </header>
+            <path
+              d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+            ></path>
+          </svg>
+        </button>
+        <button
+          class="hamburger"
+          aria-label="Меню"
+          aria-controls="navigation"
+          aria-expanded="false"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-menu"
+            aria-hidden="true"
+          >
+            <path d="M4 5h16"></path>
+            <path d="M4 12h16"></path>
+            <path d="M4 19h16"></path></svg
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-x"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
       <section class="wrap hero" aria-labelledby="title">
-        <h1 id="title">Презентації для<br />богослужінь</h1>
+        <a
+          class="version"
+          href="https://github.com/vladk2589-cmd/ProVisio/releases/tag/v2.1.0"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>v2.1.0</span>Що нового
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </a>
+        <h1 id="title">Презентації для <em>богослужінь</em></h1>
         <p>
-          Виводьте пісні, біблійні вірші й відео на другий екран. Керуйте
-          показом з одного вікна навіть без інтернету.
+          Виводьте на екран пісні, біблійні вірші й відео.<br />
+          Керуйте показом із ноутбука навіть без інтернету.
         </p>
         <div class="actions">
-          <button class="primary download">
-            <svg viewBox="0 0 20 20" aria-hidden="true">
+          <a
+            class="primary download"
+            href="https://github.com/vladk2589-cmd/ProVisio/releases/download/v2.1.0/ProVisio-Setup-2.1.0-x64.exe"
+            ><svg viewBox="0 0 20 20" aria-hidden="true">
               <path
                 fill="currentColor"
                 d="M1 1h8.3v8.3H1zm9.7 0H19v8.3h-8.3zM1 10.7h8.3V19H1zm9.7 0H19V19h-8.3z"
-              /></svg
-            >Завантажити для Windows
-          </button>
+              />
+            </svg>
+            Завантажити для Windows</a
+          >
           <button class="secondary" id="sample">
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -145,402 +200,395 @@
               <path
                 d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z"
               ></path>
-              <circle cx="12" cy="12" r="10"></circle></svg
-            >Демо показу
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            Переглянути демо
           </button>
         </div>
-        <div class="meta">Версія 2.1.0 <i></i> Windows x64 <i></i> 115 МБ</div>
+        <small>Windows x64 <i></i> 115 МБ <i></i> Безкоштовно</small>
       </section>
-    </div>
-    <main>
-      <section
-        class="wrap section"
-        id="features"
-        aria-labelledby="featureTitle"
-      >
-        <div class="head">
-          <h2 id="featureTitle">Огляд програми</h2>
-          <div class="modes" role="group" aria-label="Вікна програми">
-            <button aria-pressed="true">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-presentation"
-                aria-hidden="true"
-              >
-                <path d="M2 3h20"></path>
-                <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path>
-                <path d="m7 21 5-5 5 5"></path></svg
-              >Показ
-            </button>
-            <button aria-pressed="false">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-pencil-line"
-                aria-hidden="true"
-              >
-                <path d="M13 21h8"></path>
-                <path d="m15 5 4 4"></path>
-                <path
-                  d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                ></path></svg
-              >Редактор
-            </button>
-            <button aria-pressed="false">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-book-open"
-                aria-hidden="true"
-              >
-                <path d="M12 7v14"></path>
-                <path
-                  d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
-                ></path></svg
-              >Біблія
-            </button>
-            <button aria-pressed="false">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-timer"
-                aria-hidden="true"
-              >
-                <line x1="10" x2="14" y1="2" y2="2"></line>
-                <line x1="12" x2="15" y1="14" y2="11"></line>
-                <circle cx="12" cy="14" r="8"></circle></svg
-              >Таймер
-            </button>
-          </div>
-        </div>
+
+      <section id="features" class="gallery wrap" aria-label="Огляд програми">
         <div class="showcase">
           <button class="frame" aria-label="Збільшити знімок програми">
             <img
-              src="slides.png"
+              src="slides.png?v=day1"
               alt="Показ пісні у ProVisio"
               width="1440"
               height="910"
-            /><span
+              fetchpriority="high"
+            />
+            <span
               ><svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.8"
+                stroke-width="1.85"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                class="lucide lucide-maximize"
                 aria-hidden="true"
               >
-                <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
-                <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
-                <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
-                <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path></svg
+                <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" /></svg
             ></span>
           </button>
-          <div class="side">
-            <div class="desc" aria-live="polite">
-              <h3>Від куплету до приспіву</h3>
-              <p>
-                Зберіть пісні в плейлист і виберіть фон. Перемикайте слайди
-                вручну або задайте час автопоказу.
-              </p>
-            </div>
-            <button class="more" id="tour">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-zoom-in"
-                aria-hidden="true"
-              >
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" x2="16.65" y1="21" y2="16.65"></line>
-                <line x1="11" x2="11" y1="8" y2="14"></line>
-                <line x1="8" x2="14" y1="11" y2="11"></line></svg
-              >Роздивитися ближче
-            </button>
-          </div>
+        </div>
+        <div class="modes" role="group" aria-label="Вікна програми">
+          <button aria-pressed="true">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-presentation"
+              aria-hidden="true"
+            >
+              <path d="M2 3h20"></path>
+              <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"></path>
+              <path d="m7 21 5-5 5 5"></path></svg
+            >Показ
+          </button>
+          <button aria-pressed="false">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-pencil-line"
+              aria-hidden="true"
+            >
+              <path d="M13 21h8"></path>
+              <path d="m15 5 4 4"></path>
+              <path
+                d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+              ></path></svg
+            >Редактор
+          </button>
+          <button aria-pressed="false">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-book-open"
+              aria-hidden="true"
+            >
+              <path d="M12 7v14"></path>
+              <path
+                d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+              ></path></svg
+            >Біблія
+          </button>
+          <button aria-pressed="false">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-timer"
+              aria-hidden="true"
+            >
+              <line x1="10" x2="14" y1="2" y2="2"></line>
+              <line x1="12" x2="15" y1="14" y2="11"></line>
+              <circle cx="12" cy="14" r="8"></circle></svg
+            >Таймер
+          </button>
+        </div>
+        <div class="desc" aria-live="polite">
+          <h2>Від куплету до приспіву</h2>
+          <p>
+            Розставте пісні в порядку служіння. Перемикайте слайди стрілками або
+            задайте час для автопоказу. На екрані в залі видно лише вибраний
+            слайд.
+          </p>
         </div>
       </section>
-      <div class="wash">
-        <section
-          class="wrap split section"
-          id="install"
-          aria-label="Встановлення"
-        >
-          <div>
-            <h2>
-              Як встановити<br />
-              ProVisio
-            </h2>
-            <p id="count" role="status">Виконано 0 з 3 кроків</p>
-            <progress
-              id="steps"
-              max="3"
-              value="0"
-              aria-labelledby="count"
-            ></progress>
-            <button class="primary download">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-download"
-                aria-hidden="true"
-              >
-                <path d="M12 15V3"></path>
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                <path d="m7 10 5 5 5-5"></path></svg
-              >Завантажити ProVisio
+
+      <section
+        class="section wrap setup"
+        id="install"
+        aria-labelledby="setupTitle"
+      >
+        <div class="instructions">
+          <h2 id="setupTitle">Як почати</h2>
+          <div class="paths" role="group" aria-label="Оберіть інструкцію">
+            <button aria-pressed="true" aria-controls="first">
+              Перше встановлення
+            </button>
+            <button aria-pressed="false" aria-controls="upgrade">
+              Оновлення
             </button>
           </div>
-          <ol>
-            <li>
-              <label
-                ><input type="checkbox" /><span
-                  >Завантажте програму</span
-                ></label
-              >
-              <p>
-                Знайдіть файл <bdi>ProVisio-Setup-2.1.0-x64.exe</bdi> у
-                завантаженнях браузера.
-              </p>
-            </li>
-            <li>
-              <label
-                ><input type="checkbox" /><span
-                  >Запустіть інсталятор</span
-                ></label
-              >
-              <p>
-                Виберіть папку та завершіть встановлення. Версія 2.1.0 без
-                цифрового підпису, тому Windows може показати попередження.
-              </p>
-            </li>
-            <li>
-              <label
-                ><input type="checkbox" /><span
-                  >Під’єднайте проєктор</span
-                ></label
-              >
-              <p>
-                Виберіть його в меню «Екрани». Для показу в залі натисніть
-                «Глядачі».
-              </p>
-            </li>
-          </ol>
-        </section>
-      </div>
-      <section class="wrap split section" id="faq">
-        <h2>Часті запитання</h2>
+          <div id="first">
+            <p>
+              <a
+                href="https://github.com/vladk2589-cmd/ProVisio/releases/download/v2.1.0/ProVisio-Setup-2.1.0-x64.exe"
+                class="inline download"
+                >Завантажте інсталятор
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+              ></a>
+              і відкрийте його. Виберіть папку та завершіть встановлення.
+            </p>
+            <p>
+              Під’єднайте проєктор. Натисніть <kbd>Win</kbd> + <kbd>P</kbd> та
+              виберіть «Розширити».
+            </p>
+            <p>
+              У ProVisio відкрийте «Екрани», виберіть проєктор і натисніть
+              «Глядачі».
+            </p>
+          </div>
+          <div id="upgrade" hidden>
+            <p>
+              Починаючи з версії 2.1.0, ProVisio перевіряє оновлення один раз
+              під час запуску, якщо є інтернет. Також можна відкрити «Довідка» →
+              «Перевірити оновлення».
+            </p>
+            <p>
+              Якщо у вас 2.0.0, закрийте ProVisio й
+              <a
+                class="inline download"
+                href="https://github.com/vladk2589-cmd/ProVisio/releases/download/v2.1.0/ProVisio-Setup-2.1.0-x64.exe"
+                >запустіть новий інсталятор
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.85"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg></a
+              >. Залиште ту саму папку. Видаляти програму не потрібно.
+            </p>
+            <p>
+              Щоб зберегти бібліотеку й налаштування, залиште «Чисте
+              встановлення» вимкненим.
+            </p>
+          </div>
+          <small
+            >Інсталятор 2.1.0 без цифрового підпису Windows.
+            <a href="#integrity">Як перевірити файл?</a></small
+          >
+        </div>
+        <figure class="displays">
+          <div class="devices" aria-hidden="true">
+            <div class="projector">
+              <img src="scene1.jpg" alt="" loading="lazy" /><b>Новий день</b>
+            </div>
+            <div class="laptop">
+              <img src="slides.png?v=day1" alt="" loading="lazy" />
+            </div>
+          </div>
+          <figcaption>
+            На ноутбуці ви бачите всі слайди. Глядачі бачать лише той, який ви
+            вибрали.
+          </figcaption>
+        </figure>
+      </section>
 
-        <div>
+      <section class="wrap section qa" id="faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">Часті запитання</h2>
+        <div class="answers">
           <details>
-            <summary>
-              Чи потрібен інтернет під час показу?<svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-plus"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14"></path>
-                <path d="M12 5v14"></path>
-              </svg>
-            </summary>
+            <summary>Чи потрібен інтернет під час служіння?</summary>
             <p>
-              Програма працює локально. Біблія в перекладі Івана Огієнка вже в
-              комплекті. Збережіть відео та музику на комп’ютері до початку
-              служіння.
+              Ні. Біблія в перекладі Івана Огієнка вже в комплекті. Збережіть
+              відео й музику на комп’ютері до початку служіння та залиште їх у
+              тих самих папках.
             </p>
           </details>
           <details>
-            <summary>
-              Як перенести готові пісні?<svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-plus"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14"></path>
-                <path d="M12 5v14"></path>
-              </svg>
-            </summary>
+            <summary>Як перенести готові пісні?</summary>
             <p>
-              Натисніть «+» над списком презентацій. Імпортуйте файл PowerPoint
-              (.pptx) або вставте текст пісні. Порожній рядок розділяє слайди.
+              Натисніть «+» над списком презентацій. Імпортуйте PowerPoint
+              (.pptx) або вставте текст пісні. Порожній рядок відділяє один
+              слайд від іншого.
             </p>
           </details>
           <details>
-            <summary>
-              Як швидко очистити екран?<svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-plus"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14"></path>
-                <path d="M12 5v14"></path>
-              </svg>
-            </summary>
+            <summary>Як прибрати показ з екрана?</summary>
             <p>
-              F1 прибирає слайди, F2 — медіа, F3 — музику, F4 — таймер, F5 —
-              Біблію. Щоб прибрати все одночасно, натисніть F6.
+              F1 прибирає слайд, F2 — медіа, F3 — музику, F4 — таймер або
+              годинник, F5 — біблійний уривок. Натисніть F6, щоб прибрати все.
+              Якщо ви закріпили фон паузи, перше натискання покаже його, а друге
+              очистить екран.
             </p>
           </details>
           <details>
-            <summary>
-              Як перевірити інсталятор?<svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-plus"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14"></path>
-                <path d="M12 5v14"></path>
-              </svg>
-            </summary>
+            <summary>Що буде, якщо відкласти оновлення?</summary>
             <p>
-              Щоб
-              перевірити копію самостійно, відкрийте PowerShell у папці з файлом
-              і виконайте команду
-              <code>Get-FileHash .\ProVisio-Setup-2.1.0-x64.exe</code>Порівняйте
-              SHA-256 з цим значенням
+              «Пізніше» нагадає про оновлення під час наступного запуску з
+              інтернетом. «Пропустити версію» прибере нагадування до виходу
+              наступної версії. У меню «Довідка» можна перевірити оновлення
+              вручну.
+            </p>
+          </details>
+          <details>
+            <summary>Що робить «Чисте встановлення»?</summary>
+            <p>
+              ProVisio почне роботу з порожньою бібліотекою. Інсталятор перенесе
+              старий профіль у резервну папку ProVisio.backup-… у %APPDATA%.
+              Оригінали медіафайлів залишаться на диску.
+            </p>
+          </details>
+          <details id="integrity">
+            <summary>Як перевірити інсталятор?</summary>
+            <p>
+              Відкрийте PowerShell у папці завантажень і виконайте команду
+              <code>Get-FileHash .\ProVisio-Setup-2.1.0-x64.exe</code>Значення
+              SHA-256 має збігатися з наведеним нижче.
               <code id="hash"
                 >edc2bf9ff0b62ad67a6793ec9b85ecf5f36c883aa291883007aa0c0032b1740e</code
               >
             </p>
           </details>
           <details>
-            <summary>
-              Як оновити або видалити програму?<svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-plus"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14"></path>
-                <path d="M12 5v14"></path>
-              </svg>
-            </summary>
+            <summary>Як видалити ProVisio?</summary>
             <p>
-              З версії 2.0.0 запустіть новий інсталятор у тій самій папці. Залиште «Чисте встановлення» вимкненим, щоб зберегти бібліотеку. Версія 2.1.0 перевіряє оновлення під час запуску, коли є інтернет. Перевірити вручну можна в меню «Довідка». Щоб
-              видалити програму, у параметрах Windows відкрийте «Програми» →
-              «Інстальовані програми» → ProVisio → «Видалити». Ваша бібліотека
-              залишиться на комп’ютері.
+              У параметрах Windows відкрийте «Програми» → «Інстальовані
+              програми» → ProVisio → «Видалити». Бібліотека залишиться на
+              комп’ютері.
             </p>
           </details>
         </div>
       </section>
-
-      <div class="wash">
-       <section class="wrap split section" id="feedback">
+      <section class="wrap split section" id="feedback" hidden>
         <div class="contactText">
           <h2>Напишіть автору</h2>
-          <p>Щось не спрацювало під час показу? Опишіть, що ви натиснули і що побачили на екрані. Якщо маєте ідею, розкажіть, чим вона допомогла б вашій команді.</p>
-          <a id="support" hidden rel="noopener noreferrer" target="_blank">Підтримати ProVisio ↗</a>
+          <p>
+            Щось не спрацювало під час показу? Опишіть, що ви натиснули і що
+            побачили на екрані. Якщо маєте ідею, розкажіть, чим вона допомогла б
+            вашій команді.
+          </p>
+          <a id="support" hidden rel="noopener noreferrer" target="_blank"
+            >Підтримати ProVisio ↗</a
+          >
         </div>
         <form id="message">
-         <fieldset disabled>
-          <legend>Тема звернення</legend>
-          <div class="feedbackChoice">
-           <label><input type="radio" name="topic" value="bug" checked/>Помилка</label>
-           <label><input type="radio" name="topic" value="idea"/>Пропозиція</label>
-          </div>
-          <label>Повідомлення<textarea name="message" minlength="10" maxlength="1800" rows="5" required placeholder="Що трапилося?"></textarea></label>
-          <label>Як вам відповісти? <small>Необов’язково</small><input type="text" name="contact" maxlength="100" placeholder="Пошта або @ім’я в Telegram"/></label>
-          <p>Автор отримає текст і контакт у приватному чаті Telegram через Cloudflare. Не надсилайте паролів і приватних файлів. Для захисту від спаму використовуємо Turnstile, а також хеші IP-адреси й ідентифікатора браузера. Повторний спам може призвести до постійного блокування.</p>
-          <div id="challenge"></div>
-          <button class="primary" type="submit" disabled>Надіслати</button>
-         </fieldset>
-         <p role="status" id="reply">Звернення тимчасово вимкнені.</p>
+          <fieldset disabled>
+            <legend>Тема звернення</legend>
+            <div class="feedbackChoice">
+              <label
+                ><input
+                  type="radio"
+                  name="topic"
+                  value="bug"
+                  checked
+                />Помилка</label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="topic"
+                  value="idea"
+                />Пропозиція</label
+              >
+            </div>
+            <label
+              >Повідомлення<textarea
+                name="message"
+                minlength="10"
+                maxlength="1800"
+                rows="5"
+                required
+                placeholder="Що трапилося?"
+              ></textarea>
+            </label>
+            <label
+              >Як вам відповісти? <small>Необов’язково</small
+              ><input
+                type="text"
+                name="contact"
+                maxlength="100"
+                placeholder="Пошта або @ім’я в Telegram"
+            /></label>
+            <p>
+              Автор отримає текст і контакт у приватному чаті Telegram через
+              Cloudflare. Не надсилайте паролів і приватних файлів. Для захисту
+              від спаму використовуємо Turnstile, а також хеші IP-адреси й
+              ідентифікатора браузера. Повторний спам може призвести до
+              постійного блокування.
+            </p>
+            <div id="challenge"></div>
+            <button class="primary" type="submit" disabled>Надіслати</button>
+          </fieldset>
+          <p role="status" id="reply">Звернення тимчасово вимкнені.</p>
         </form>
-       </section>
-      </div>
+      </section>
     </main>
-
     <footer class="wrap">
       <a class="brand" href="#top"
-        ><img src="icon.png?v=01c" width="30" height="30" alt="" />ProVisio</a
-      ><a href="#top">На початок</a>
+        ><img src="icon.png?v=01c" alt="" width="30" height="30" />ProVisio</a
+      >
+      <a
+        href="https://github.com/vladk2589-cmd/ProVisio/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Усі версії
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 18 18 6M6 6h12v12" /></svg
+      ></a>
+      <a href="#top"
+        >На початок
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.85"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 20V4M5 11l7-7 7 7" /></svg
+      ></a>
     </footer>
     <dialog id="demo" aria-label="Демо показу пісні">
       <div class="bar">
@@ -566,7 +614,7 @@
       </div>
       <div class="slide" tabindex="-1">
         <img src="scene1.jpg" alt="" />
-        <p aria-live="polite">Світло надії</p>
+        <p aria-live="polite">Новий день</p>
       </div>
       <div class="controls">
         <button class="previous" aria-label="Попередній слайд">
@@ -705,7 +753,8 @@
           </svg>
         </button>
       </div>
-      <img src="slides.png" alt="Показ слайдів" />
+      <img src="slides.png?v=day1" alt="Показ слайдів" />
       <div class="caption" aria-live="polite"></div>
     </dialog>
-    </body></html>
+  </body>
+</html>

@@ -8,7 +8,7 @@ const toggle = (open) => {
 };
 menu.onclick = () => toggle(!nav.classList.contains("open"));
 document.addEventListener("click", (e) => {
-  if (!menu.contains(e.target)) toggle(false);
+  if (nav.classList.contains("open") && !menu.contains(e.target)) toggle(false);
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && nav.classList.contains("open")) {
@@ -18,15 +18,15 @@ document.addEventListener("keydown", (e) => {
 });
 
 const modes = [
-  ["slides", $(".desc h3").textContent, $(".desc p").textContent],
+  ["slides", $(".desc h2").textContent, $(".desc p").textContent],
   [
     "editor",
-    "Пісні у вашому стилі",
+    "Один шаблон для кількох пісень",
     "Змінюйте шрифт, розташування тексту та фон. Збережіть оформлення як шаблон, щоб застосувати його до наступної пісні.",
   ],
   [
     "bible",
-    "Кілька віршів на одному екрані",
+    "Кілька віршів на екрані",
     "Знайдіть книгу за назвою й виберіть вірші з Ctrl або Shift. Розмір тексту підлаштується під екран. Стрілки перемикають вірші. Подвійний клік в історії повертає уривок на екран.",
   ],
   [
@@ -50,7 +50,7 @@ function select(i, modal) {
   const [file, title, info] = modes[i];
   const target = modal ? viewer : $("#features");
   const pic = target.querySelector("img");
-  pic.src = file + ".png";
+  pic.src = file + ".png?v=day1";
   pic.alt = title + " у ProVisio";
   refresh(pic);
   if (modal) {
@@ -58,7 +58,7 @@ function select(i, modal) {
     $(".caption").textContent = info;
   } else {
     current = i;
-    $(".desc h3").textContent = title;
+    $(".desc h2").textContent = title;
     $(".desc p").textContent = info;
     refresh($(".desc"));
   }
@@ -76,7 +76,7 @@ function show(i) {
   viewer.showModal();
   tabs.children[i].focus({ preventScroll: true });
 }
-$("#tour").onclick = () => show(current);
+
 $(".frame").onclick = () => show(current);
 viewer.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
@@ -105,7 +105,7 @@ function syncTheme() {
   const night = document.documentElement.classList.contains("night");
   theme.setAttribute("aria-checked", String(night));
   theme.title = night ? "Увімкнути світлу тему" : "Увімкнути темну тему";
-  $("meta[name=theme-color]").content = night ? "#091532" : "#e9f3ff";
+  $("meta[name=theme-color]").content = night ? "#070a14" : "#edf5ff";
 }
 syncTheme();
 theme.onclick = () => {
@@ -115,32 +115,34 @@ theme.onclick = () => {
   );
   syncTheme();
 };
-const checks = [...document.querySelectorAll("#install input")];
-const syncChecks = () => {
-  const done = checks.filter((c) => c.checked).length;
-  $("#count").textContent =
-    done === checks.length
-      ? "Усі три кроки виконано"
-      : "Виконано " + done + " з 3 кроків";
-  $("#steps").value = done;
-};
-checks.forEach((c, i) => {
-  c.checked = readPref("task" + i) === "true";
-  c.onchange = () => {
-    writePref("task" + i, String(c.checked));
-    syncChecks();
+const paths = document.querySelectorAll(".paths button");
+for (const button of paths) {
+  button.onclick = () => {
+    for (const option of paths) {
+      const selected = button === option;
+      option.setAttribute("aria-pressed", String(selected));
+      document.getElementById(option.getAttribute("aria-controls")).hidden =
+        !selected;
+    }
   };
-});
-syncChecks();
+}
+function expandFAQ() {
+  if (location.hash === "#integrity") $("#integrity").open = true;
+}
+expandFAQ();
+window.addEventListener("hashchange", expandFAQ);
+$('a[href="#integrity"]').onclick = () => {
+  $("#integrity").open = true;
+};
 const demo = $("#demo"),
   track = $(".film"),
   play = $("#play"),
   full = $(".full");
 const scenes = [
-  [1, "Світло надії"],
+  [1, "Новий день"],
   [3, "Промінь ранковий торкається вікон,\nТиша спадає з розбуджених вулиць."],
   [5, "Ми відкриваємо день для добра,\nКожна хвилина для нього пора."],
-  [2, "Світло надії, сяй у серцях,\nМир і любов нехай живуть у нас."],
+  [2, "За новий день ми дякуємо Тобі.\nМир і любов нехай живуть у нас."],
   [4, "Мир вам!"],
 ];
 let idx = 0,
@@ -234,14 +236,36 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) pause();
 });
 
-for (const b of document.querySelectorAll('.download')) b.onclick=()=>location.assign('https://github.com/vladk2589-cmd/ProVisio/releases/download/v2.1.0/ProVisio-Setup-2.1.0-x64.exe')
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const showSection=new IntersectionObserver(entries=>{
-  for(const e of entries)if(e.isIntersecting){
-   showSection.unobserve(e.target)
-   e.target.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:530,easing:'cubic-bezier(.22,1,.36,1)'})
-  }
- },{threshold:0.04})
- document.querySelectorAll('.section,.hero .actions').forEach(el=>showSection.observe(el))
- document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',()=>{if(el.open)el.querySelector('p')?.animate([{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:240})}))
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const showSection = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries)
+        if (e.isIntersecting) {
+          showSection.unobserve(e.target);
+          e.target.animate(
+            [
+              { opacity: 0, transform: "translateY(16px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            { duration: 530, easing: "cubic-bezier(.22,1,.36,1)" },
+          );
+        }
+    },
+    { threshold: 0.04 },
+  );
+  document
+    .querySelectorAll(".section:not([hidden])")
+    .forEach((el) => showSection.observe(el));
+  document.querySelectorAll("details").forEach((el) =>
+    el.addEventListener("toggle", () => {
+      if (el.open)
+        el.querySelector("p")?.animate(
+          [
+            { opacity: 0, transform: "translateY(-5px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 240 },
+        );
+    }),
+  );
 }
